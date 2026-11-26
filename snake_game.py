@@ -22,7 +22,7 @@ GROW_PER_FOOD = 1        # how many squares the snake grows per food
 WALLS_KILL = False       # False = snake goes through walls to the other side
 
 # Colors are (red, green, blue), each from 0 to 255
-BACKGROUND_COLOR = (190, 145, 160)
+BACKGROUND_COLOR = (190, 145, 160)       #SECOND MOD: Since I used (700, 400, 160) in my answer, I fixed it by capping it at 255 and subtracting to match the equivalent.
 GRID_COLOR = (32, 38, 56)
 SNAKE_COLOR = (90, 200, 120)
 HEAD_COLOR = (50, 150, 80)
@@ -107,7 +107,7 @@ while running:
 
         elif event.type == pygame.KEYDOWN:
             if game_over:
-                if event.key == pygame.K_r:
+                if event.key == pygame.K_a:
                     snake, direction, food, score, grow = new_game()
                     current_speed = SPEED
                     game_over = False
@@ -115,20 +115,20 @@ while running:
                 elif event.key == pygame.K_q:
                     running = False
 
-            elif event.key == pygame.K_UP and direction != (0, 1):
+            elif event.key in (pygame.K_UP, pygame.K_r) and direction != (0, 1):   #FIRST MOD:R:UP, F:DOWN, D:LEFT, G:RIGHT, and A:RETRY
                 direction = (0, -1)
 
-            elif event.key == pygame.K_DOWN and direction != (0, -1):
+            elif event.key in (pygame.K_DOWN, pygame.K_f) and direction != (0, -1):
                 direction = (0, 1)
 
-            elif event.key == pygame.K_LEFT and direction != (1, 0):
+            elif event.key in (pygame.K_LEFT, pygame.K_d) and direction != (1, 0):
                 direction = (-1, 0)
 
-            elif event.key == pygame.K_RIGHT and direction != (-1, 0):
+            elif event.key in (pygame.K_RIGHT, pygame.K_g) and direction != (-1, 0):
                 direction = (1, 0)
 
     # ---- 2. UPDATE ----
-    if not game_over:
+    if not game_over:                                           #THIRD MOD: Speed up for every apple consumed
         head_x, head_y = snake[0]
 
         new_head = (
