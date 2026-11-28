@@ -1,16 +1,16 @@
 fruit_basket = []
 
-fruit_basket = ["apple", "grapes", "pineapple", "pax silica", "mangoo", "abs ni jungkook"]
+fruit_basket = ["apple", "grapes", "pineapple", "period cramps", "mangoo", "jho"]
 print (fruit_basket)
 
 #list functions
-fruit_basket.append("juhoon")
-fruit_basket.append("keonho")
-fruit_basket.append("martin")
-fruit_basket.append("james")
-fruit_basket.append("sean")
+fruit_basket.append("moon rabbit")
+fruit_basket.append("wind archer")
+fruit_basket.append("pure vanilla")
+fruit_basket.append("golden cheese")
+fruit_basket.append("dark cacao")
 print(fruit_basket)
-fruit_basket.insert(1, "cortis")
+fruit_basket.insert(1, "longgan")
 print(fruit_basket)
 
 #removal or deletion of items within a list
